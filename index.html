@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cátedra ibero - Diversidad e inclusión</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #764ba2;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1529626455594-4ff0e0d01a3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+            background: white;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #764ba2;
+            border-radius: 2px;
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .text-content {
+            padding-right: 20px;
+        }
+
+        .image-content img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .image-content img:hover {
+            transform: scale(1.05);
+        }
+
+        .infographic {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .infographic h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .competencies-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .competencies-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f0f0f0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .competencies-list li:hover {
+            background: #667eea;
+            color: white;
+            border-left-color: #764ba2;
+        }
+
+        /* Video Section */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .section-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 20px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Cátedra <span>ibero</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#comportamiento">Comportamiento</a></li>
+                    <li><a href="#pensamiento">Pensamiento</a></li>
+                    <li><a href="#valores">Valores</a></li>
+                    <li><a href="#competencias">Competencias</a></li>
+                    <li><a href="#recursos">Recursos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Diversidad e Inclusión</h1>
+            <p>Construyendo entornos donde cada persona pueda florecer y contribuir plenamente, respetando y valorando nuestras diferencias como fuente de riqueza y crecimiento colectivo.</p>
+            <a href="#comportamiento" class="btn">Explorar Temas</a>
+        </div>
+    </section>
+
+    <!-- Comportamiento Inclusivo Section -->
+    <section id="comportamiento">
+        <div class="container">
+            <h2>Comportamiento Inclusivo</h2>
+            <div class="section-content">
+                <div class="text-content">
+                    <p>El comportamiento inclusivo se refiere a las acciones y actitudes que promueven un ambiente donde todas las personas se sienten valoradas, respetadas y con igualdad de oportunidades. Implica reconocer y apreciar las diferencias individuales, evitando prejuicios y discriminación.</p>
+                    
+                    <div class="infographic">
+                        <h3>Elementos Clave</h3>
+                        <p>• Escucha activa y empática<br>• Comunicación respetuosa<br>• Reconocimiento de sesgos inconscientes<br>• Promoción de la equidad</p>
+                    </div>
+
+                    <p>Implementar comportamientos inclusivos requiere conciencia constante, educación continua y compromiso genuino con la diversidad. Cada interacción es una oportunidad para construir puentes y fortalecer nuestra comunidad.</p>
+                </div>
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Diversidad en el trabajo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pensamiento Flexible Section -->
+    <section id="pensamiento">
+        <div class="container">
+            <h2>Pensamiento Flexible</h2>
+            <div class="section-content">
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pensamiento creativo">
+                </div>
+                <div class="text-content">
+                    <p>El pensamiento flexible es la capacidad de adaptarse a nuevas situaciones, considerar múltiples perspectivas y encontrar soluciones creativas a los desafíos. En contextos diversos, esta habilidad es fundamental para navegar diferencias culturales, generacionales y de pensamiento.</p>
+                    
+                    <div class="infographic">
+                        <h3>Beneficios del Pensamiento Flexible</h3>
+                        <p>• Mayor innovación<br>• Mejor resolución de conflictos<br>• Adaptabilidad al cambio<br>• Enriquecimiento del aprendizaje</p>
+                    </div>
+
+                    <p>Desarrollar pensamiento flexible implica cuestionar supuestos, mantener una mente abierta y estar dispuesto a aprender de otros. Esta mentalidad promueve la inclusión al valorar diferentes enfoques y soluciones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valores Section -->
+    <section id="valores" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container">
+            <h2 style="color: white;">Valores Fundamentales</h2>
+            <div class="values-grid">
+                <div class="value-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                    <h4>Respeto</h4>
+                    <p>Valorar la dignidad inherente de cada persona, reconociendo sus derechos y diferencias sin juicio.</p>
+                </div>
+                <div class="value-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                    <h4>Equidad</h4>
+                    <p>Garantizar condiciones justas donde cada persona tenga acceso a las mismas oportunidades y recursos.</p>
+                </div>
+                <div class="value-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                    <h4>Empatía</h4>
+                    <p>Comprender y compartir los sentimientos de otros, poniéndose en su lugar para construir conexiones genuinas.</p>
+                </div>
+                <div class="value-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                    <h4>Colaboración</h4>
+                    <p>Trabajar juntos hacia objetivos comunes, aprovechando la diversidad de talentos y perspectivas.</p>
+                </div>
+            </div>
+            
+            <div class="section-content" style="margin-top: 40px;">
+                <div class="text-content">
+                    <p>Estos valores fundamentales guían nuestras acciones y decisiones diarias. La diversidad sin estos valores puede convertirse en simple coexistencia, mientras que con ellos se transforma en una fuerza transformadora que enriquece a toda la comunidad.</p>
+                    <p>La implementación efectiva de estos valores requiere compromiso institucional, formación continua y evaluación constante de nuestras prácticas y políticas.</p>
+                </div>
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Valores en acción" style="border: 4px solid white; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competencias Socioemocionales Section -->
+    <section id="competencias">
+        <div class="container">
+            <h2>Competencias Socioemocionales</h2>
+            <div class="section-content">
+                <div class="text-content">
+                    <p>Las competencias socioemocionales son habilidades fundamentales que nos permiten interactuar efectivamente con otros, gestionar nuestras emociones y tomar decisiones responsables. En contextos diversos, estas competencias son esenciales para construir relaciones saludables y promover la inclusión.</p>
+                    
+                    <h3 style="color: #667eea; margin: 30px 0 15px;">Competencias Clave:</h3>
+                    <ul class="competencies-list">
+                        <li><strong>Autoconciencia:</strong> Reconocer nuestras propias emociones, fortalezas y limitaciones</li>
+                        <li><strong>Autogestión:</strong> Regular nuestras emociones y comportamientos de manera constructiva</li>
+                        <li><strong>Conciencia social:</strong> Comprender las perspectivas de otros y mostrar empatía</li>
+                        <li><strong>Habilidades de relación:</strong> Establecer y mantener relaciones saludables</li>
+                        <li><strong>Toma de decisiones responsable:</strong> Considerar el bienestar colectivo en nuestras elecciones</li>
+                    </ul>
+
+                    <p>El desarrollo de estas competencias no solo mejora la convivencia individual, sino que fortalece la capacidad institucional para abordar la diversidad de manera efectiva y constructiva.</p>
+                </div>
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Desarrollo personal">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recursos Section -->
+    <section id="recursos">
+        <div class="container">
+            <h2>Recursos Multimedia</h2>
+            
+            <h3 style="color: #667eea; text-align: center; margin: 40px 0 20px;">Videos Educativos</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 30px; margin: 30px 0;">
+                <div>
+                    <h4 style="color: #667eea; margin-bottom: 15px;">Comportamiento Inclusivo en el Aula</h4>
+                    <div class="video-container">
+                       <iframe width="560" height="315" src="https://www.youtube.com/embed/sU1aS639TlE?si=R6606vL0s43Xjq5H" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: #667eea; margin-bottom: 15px;">Pensamiento Flexible y Diversidad</h4>
+                    <div class="video-container">
+                      <iframe width="560" height="315" src="https://www.youtube.com/embed/PQ4KdiJ1QMM?si=HWvuqOi-hA7Iu3ra" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #667eea; text-align: center; margin: 40px 0 20px;">Infografía Interactiva</h3>
+            <div class="infographic" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; margin: 30px 0;">
+                <h3 style="color: white; margin-bottom: 20px;">Mapa de la Inclusión</h3>
+                <p style="color: white; font-size: 18px;">Explora los diferentes niveles de inclusión:</p>
+                <ul style="color: white; text-align: left; margin-top: 20px; list-style: none; padding-left: 0;">
+                    <li style="margin: 10px 0; padding: 10px; background: rgba(255, 255, 255, 0.2); border-radius: 5px;">• Nivel 1: Conciencia y reconocimiento</li>
+                    <li style="margin: 10px 0; padding: 10px; background: rgba(255, 255, 255, 0.2); border-radius: 5px;">• Nivel 2: Compromiso activo</li>
+                    <li style="margin: 10px 0; padding: 10px; background: rgba(255, 255, 255, 0.2); border-radius: 5px;">• Nivel 3: Transformación sistémica</li>
+                    <li style="margin: 10px 0; padding: 10px; background: rgba(255, 255, 255, 0.2); border-radius: 5px;">• Nivel 4: Liderazgo inclusivo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <h3 style="color: #667eea; margin-bottom: 20px;">Cátedra ibero - Diversidad e Inclusión</h3>
+            <p>Comprometidos con construir entornos donde cada persona pueda desarrollar todo su potencial en un marco de respeto, equidad y colaboración.</p>
+            
+            <div class="social-links">
+                <a href="#" title="Facebook">f</a>
+                <a href="#" title="Twitter">t</a>
+                <a href="#" title="Instagram">i</a>
+                <a href="#" title="LinkedIn">in</a>
+            </div>
+            
+            <p class="copyright">© 2026 Cátedra ibero - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation to sections
+        const sections = document.querySelectorAll('section');
+        const options = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+
+        sections.forEach(section => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
